@@ -1,54 +1,47 @@
-⭐ TypeScript Interview Questions – Bangla Answers (Updated & Improved)
-১. TypeScript-এ Interfaces এবং Types-এর পার্থক্য
+# Interview Questions - Blog Task
+## TypeScript Interview Questions – Answers (Bangla)
 
-TypeScript-এ interface এবং type—দুটিই ব্যবহৃত হয় একটি অবজেক্ট বা ডেটার কাঠামো নির্ধারণ করতে। কাজ অনেকটা মিল থাকলেও, বাস্তবে এদের মধ্যে গুরুত্বপূর্ণ পার্থক্য রয়েছে।
+### ১. TypeScript-এ Interfaces এবং Types-এর পার্থক্য
 
-🔹 Interface কী?
+TypeScript-এ **`interface`** এবং **`type`** দুইটি ব্যবহার করা হয় টাইপ বা অবজেক্টের কাঠামো সংজ্ঞায়িত করার জন্য। যদিও তাদের কাজ কিছুটা একরকম, তবে পার্থক্য  রয়েচে ।  
 
-interface সাধারণত অবজেক্টের স্ট্রাকচার বা ক্লাসের নকশা তৈরির জন্য ব্যবহার করা হয়।
+**Interface:**
+- অবজেক্টের কাঠামো সংজ্ঞায়িত করতে ব্যবহৃত হয়।
+- একাধিক interface কে **extends** করা যায়।
+- একই নামে declare করলে **merge** হয়ে যায়।
+- সাধারণত class implements করার জন্য উপযুক্ত।
 
-Interface-এর বৈশিষ্ট্য:
+**Type Alias:**
+- অবজেক্ট ছাড়াও **union, tuple, primitive, function** টাইপ সংজ্ঞায়িত করতে পারে।
+- Type alias কে একাধিক declare করলে error হবে।
+- Multiple type একত্র করতে **intersection `&`** ব্যবহার করতে হয়।
+- Callable objects বা complex types এর জন্য সুবিধাজনক।
 
-শুধুমাত্র object structure বর্ণনা করতে পারে।
+---
 
-Interface কে extends করে নতুন interface তৈরি করা যায়।
+### ২. TypeScript-এ `keyof` keyword-এর ব্যবহার
 
-একই নামে বারবার interface declare করলে স্বয়ংক্রিয়ভাবে merge হয়ে যায়।
+**`keyof`** একটি TypeScript keyword যা একটি অবজেক্ট টাইপের **সকল প্রপার্টি নামকে ইউনিয়ন টাইপ** হিসেবে দেয়। এটি মূলত টাইপ সেফটি বাড়াতে এবং dynamic property access সহজ করতে ব্যবহৃত হয়।  
 
-ক্লাসে implements করে ব্যবহার করা সহজ।
+**উদাহরণ:**
 
-উদাহরণ:
-interface User {
+```ts
+interface Person {
   name: string;
   age: number;
+  email: string;
 }
 
-interface User {
-  email: string; // Merge হবে
+// keyof ব্যবহার
+type PersonKeys = keyof Person; 
+// PersonKeys = "name" | "age" | "email"
+
+function getProperty(obj: Person, key: PersonKeys) {
+  return obj[key];
 }
 
-// Output merged:
-// { name: string; age: number; email: string }
+const person1: Person = { name: "Rakib", age: 25, email: "rakib@example.com" };
 
-🔹 Type Alias কী?
-
-type alias একটু বেশি flexible—এটা শুধু object নয়, বরং union, tuple, primitive, function—সবকিছুই প্রতিনিধিত্ব করতে পারে।
-
-Type Alias-এর বৈশিষ্ট্য:
-
-Object ছাড়াও complex types তৈরিতে ব্যবহার করা যায়।
-
-একই নামে বারবার type declare করলে error হয় (merge হয় না)।
-
-একাধিক টাইপ মিলিয়ে নতুন টাইপ তৈরি করতে intersection (&) ব্যবহার করা হয়।
-
-Function type সংজ্ঞায়িত করতেও খুব উপযোগী।
-
-উদাহরণ:
-type User = {
-  name: string;
-  age: number;
-};
-
-// Error: Duplicate type name allowed নয়
-// type User = {...}
+console.log(getProperty(person1, "name"));  // Output: Rakib
+console.log(getProperty(person1, "age"));   // Output: 25
+```
